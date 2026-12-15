@@ -87,18 +87,6 @@
   }
 }
 
-@keyframes share-aura-pulse {
-
-  0%,
-  100% {
-    box-shadow: 0 8px 24px -2px rgba(99, 102, 241, 0.5), 0 0 16px rgba(129, 140, 248, 0.4);
-  }
-
-  50% {
-    box-shadow: 0 12px 32px -2px rgba(99, 102, 241, 0.8), 0 0 30px rgba(129, 140, 248, 0.7);
-  }
-}
-
 @layer base {
 
   *,
@@ -4407,7 +4395,8 @@
   box-shadow: 0 14px 34px -2px rgba(37, 211, 102, 0.85), 0 0 35px rgba(37, 211, 102, 0.75);
 }
 
-.floating-btn.phone-btn {
+.floating-btn.phone-btn,
+.floating-btn.share-btn {
   background: linear-gradient(135deg, #0284c7 0%, #0f172a 100%);
   color: #ffffff;
   box-shadow: 0 8px 24px -2px rgba(2, 132, 199, 0.6), 0 0 20px rgba(14, 165, 233, 0.45);
@@ -4415,20 +4404,9 @@
   animation: phone-aura-pulse 2.4s infinite ease-in-out 1.2s;
 }
 
-.floating-btn.phone-btn:hover {
-  box-shadow: 0 14px 34px -2px rgba(2, 132, 199, 0.85), 0 0 35px rgba(14, 165, 233, 0.75);
-}
-
-.floating-btn.share-btn {
-  background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
-  color: #ffffff;
-  box-shadow: 0 8px 24px -2px rgba(99, 102, 241, 0.6), 0 0 20px rgba(129, 140, 248, 0.45);
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  animation: share-aura-pulse 2.4s infinite ease-in-out 0.6s;
-}
-
+.floating-btn.phone-btn:hover,
 .floating-btn.share-btn:hover {
-  box-shadow: 0 14px 34px -2px rgba(99, 102, 241, 0.85), 0 0 35px rgba(129, 140, 248, 0.75);
+  box-shadow: 0 14px 34px -2px rgba(2, 132, 199, 0.85), 0 0 35px rgba(14, 165, 233, 0.75);
 }
 
 .floating-btn.share-btn.is-copied .floating-tooltip {
