@@ -4395,7 +4395,8 @@
   box-shadow: 0 14px 34px -2px rgba(37, 211, 102, 0.85), 0 0 35px rgba(37, 211, 102, 0.75);
 }
 
-.floating-btn.phone-btn {
+.floating-btn.phone-btn,
+.floating-btn.share-btn {
   background: linear-gradient(135deg, #0284c7 0%, #0f172a 100%);
   color: #ffffff;
   box-shadow: 0 8px 24px -2px rgba(2, 132, 199, 0.6), 0 0 20px rgba(14, 165, 233, 0.45);
@@ -4403,8 +4404,14 @@
   animation: phone-aura-pulse 2.4s infinite ease-in-out 1.2s;
 }
 
-.floating-btn.phone-btn:hover {
+.floating-btn.phone-btn:hover,
+.floating-btn.share-btn:hover {
   box-shadow: 0 14px 34px -2px rgba(2, 132, 199, 0.85), 0 0 35px rgba(14, 165, 233, 0.75);
+}
+
+.floating-btn.share-btn.is-copied .floating-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
 }
 
 .floating-tooltip {

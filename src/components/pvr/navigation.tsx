@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X, ShoppingCart, MapPin } from "lucide-react";
+import { ArrowUpRight, Menu, X, ShoppingCart, MapPin, Share2, Check } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { images, navigation, materials, contact } from "@/lib/pvr-content";
@@ -330,8 +330,50 @@ export function Footer() {
 }
 
 export function FloatingContactActions() {
+  const [copied, setCopied] = useState(false);
+
+  const handleShare = async () => {
+    const shareUrl = window.location.origin + window.location.pathname;
+    const shareData = {
+      title: document.title || "PVR Traders | Premium Construction Materials",
+      text: "Check out PVR Traders for quality Cement, Iron & Steel, Sand, Crusher Chips, and Cement Bricks.",
+      url: shareUrl,
+    };
+
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (err) {
+        if (err instanceof Error && err.name === "AbortError") {
+          return;
+        }
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Fallback for older browsers without clipboard API
+      window.prompt("Copy this link to share:", shareUrl);
+    }
+  };
+
   return (
     <div className="floating-actions" aria-label="Quick contact links">
+      <button
+        type="button"
+        onClick={handleShare}
+        className={`floating-btn share-btn ${copied ? "is-copied" : ""}`}
+        aria-label="Share website"
+      >
+        {copied ? <Check className="w-5 h-5" /> : <Share2 className="w-5 h-5" />}
+        <span className="floating-tooltip">
+          {copied ? "Website link copied!" : "Share PVR Traders"}
+        </span>
+      </button>
       <a
         href="https://wa.me/919502362950?text=Hello%20PVR%20Traders,%20I%20would%20like%20to%20inquire%20about%20construction%20materials."
         target="_blank"
