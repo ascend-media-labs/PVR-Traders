@@ -1,18 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar, Footer, FloatingContactActions } from "@/components/pvr/navigation";
 import { Clients } from "@/components/pvr/sections";
+import { buildPageHead, getBreadcrumbSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/clients")({
-  head: () => ({
-    meta: [
-      { title: "Our Clients & Partners | PVR Traders" },
-      {
-        name: "description",
-        content:
-          "Trusted by leading builders, civil contractors, and infrastructure developers across the region.",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Our Clients & Partners | PVR Traders",
+      description:
+        "Trusted by leading builders, civil contractors, and infrastructure developers across the region.",
+      path: "/clients",
+      ogImage: "/images/clients/client-apex.jpg",
+      structuredData: getBreadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Clients", path: "/clients" },
+      ]),
+    }),
   component: ClientsPage,
 });
 
@@ -27,7 +30,7 @@ function ClientsPage() {
       </a>
       <Navbar />
       <main id="main-content" style={{ minHeight: "70vh", paddingBottom: "30px" }}>
-        <Clients />
+        <Clients headingAs="h1" />
       </main>
       <Footer />
       <FloatingContactActions />

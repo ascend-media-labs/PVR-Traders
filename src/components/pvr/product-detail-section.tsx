@@ -451,7 +451,7 @@ export function ProductDetailSection({ selectedIndex = 2, onSelectProduct }: Pro
         <div className="in-page-options-col">
           {/* Main Detail Header inside Right Column */}
           <div className="product-detail-hero-header">
-            <h2 className="product-detail-main-title">{currentProduct.title}</h2>
+            <h1 className="product-detail-main-title">{currentProduct.title}</h1>
             <div className="product-detail-badge">
               <span className="badge-glow-dot" />
               <span>Product Specifications & Direct Procurement</span>

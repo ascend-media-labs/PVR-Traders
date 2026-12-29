@@ -341,20 +341,19 @@ export function MaterialsCarousel() {
                   <h3 className="material-card-title">{item.title}</h3>
 
                   <div className="material-card-footer">
-                    <button
-                      type="button"
+                    <a
+                      href={`/product-detail?product=${index}`}
                       className="material-book-btn"
                       onClick={(e) => {
                         e.stopPropagation();
                         if (typeof window !== "undefined") {
                           sessionStorage.setItem("pvr_selected_product", String(index));
-                          window.location.href = `/product-detail?product=${index}`;
                         }
                       }}
                     >
                       <span>Book Now</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                    </button>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -365,7 +364,8 @@ export function MaterialsCarousel() {
     </section>
   );
 }
-export function About() {
+export function About({ headingAs = "h2" }: { headingAs?: "h1" | "h2" } = {}) {
+  const Heading = headingAs;
   return (
     <section id="about" className="about-section bg-secondary" aria-label="About PVR Traders">
       <Reveal className="container-width about-grid">
@@ -394,11 +394,11 @@ export function About() {
             <span>About PVR Traders</span>
           </div>
 
-          <h2 className="about-heading">
+          <Heading className="about-heading">
             More than materials.
             <br />
             A partner in your progress.
-          </h2>
+          </Heading>
 
           <p className="about-lead">
             PVR Traders supplies certified, high-grade construction materials across residential, commercial, and infrastructure builds. We combine dependable material grading with transparent pricing and prompt on-site delivery.
@@ -457,6 +457,7 @@ interface ServicesProps {
 
 export function Services({ isStandalonePage = false }: ServicesProps) {
   const isServicesRoute = isStandalonePage;
+  const Heading = isServicesRoute ? "h1" : "h2";
 
   useEffect(() => {
     if (typeof window !== "undefined" && isServicesRoute) {
@@ -484,7 +485,7 @@ export function Services({ isStandalonePage = false }: ServicesProps) {
               <span className="badge-glow-dot" />
               <span>Core Materials & Supply</span>
             </div>
-            <h2 className="section-heading">The Essentials for Every Build.</h2>
+            <Heading className="section-heading">The Essentials for Every Build.</Heading>
             <p className="section-description">
               Complete range of certified building materials backed by dependable batch quality and punctual logistics.
             </p>
@@ -545,17 +546,19 @@ export function Services({ isStandalonePage = false }: ServicesProps) {
                 </div>
                 <div className="service-content">
                   <h3 className="service-card-title">{item.title}</h3>
-                  <button
-                    type="button"
+                  <a
+                    href={`/product-detail?product=${i}`}
                     className="service-enquire-btn transition-all hover:service-active-gradient-btn"
                     onClick={(e) => {
                       e.stopPropagation();
-                      handleSelectProduct(i);
+                      if (typeof window !== "undefined") {
+                        sessionStorage.setItem("pvr_selected_product", String(i));
+                      }
                     }}
                   >
                     <span>Active Specification</span>
                     <ArrowUpRight className="w-3.5 h-3.5 text-sky-600 group-hover:text-white transition-colors" />
-                  </button>
+                  </a>
                 </div>
               </article>
             );
@@ -565,7 +568,8 @@ export function Services({ isStandalonePage = false }: ServicesProps) {
     </section>
   );
 }
-export function Clients() {
+export function Clients({ headingAs = "h2" }: { headingAs?: "h1" | "h2" } = {}) {
+  const Heading = headingAs;
   const clientsContainerRef = useRef<HTMLDivElement>(null);
   const isInteractingRef = useRef(false);
 
@@ -644,7 +648,7 @@ export function Clients() {
               <span className="badge-glow-dot" />
               <span>Clients</span>
             </div>
-            <h2 className="section-heading">Clients</h2>
+            <Heading className="section-heading">Clients</Heading>
             <p className="section-description">
               Trusted by leading builders, contractors, and developers across residential, commercial, industrial, and infrastructure developments.
             </p>
@@ -727,7 +731,8 @@ export function Clients() {
   );
 }
 
-export function ProjectCategories() {
+export function ProjectCategories({ headingAs = "h2" }: { headingAs?: "h1" | "h2" } = {}) {
+  const Heading = headingAs;
   return (
     <section id="projects" className="section-space projects-section bg-secondary" aria-label="Project Categories">
       <Reveal className="container-width">
@@ -736,7 +741,7 @@ export function ProjectCategories() {
             <span className="badge-glow-dot" />
             <span>Sector Specializations</span>
           </div>
-          <h2 className="section-heading">Supporting Every Kind of Ambition.</h2>
+          <Heading className="section-heading">Supporting Every Kind of Ambition.</Heading>
           <p className="section-description">
             Supplying dependable structural materials for residential, commercial, and large-scale infrastructure projects.
           </p>
@@ -900,7 +905,8 @@ type ContactFormData = Record<ContactField, string>;
 type ContactFormErrors = Partial<Record<ContactField, string>>;
 type ContactFormTouched = Partial<Record<ContactField, boolean>>;
 
-export function Contact() {
+export function Contact({ headingAs = "h2" }: { headingAs?: "h1" | "h2" } = {}) {
+  const Heading = headingAs;
   const [formData, setFormData] = useState<ContactFormData>({
     name: "",
     phone: "",
@@ -1010,7 +1016,7 @@ export function Contact() {
             <span className="badge-glow-dot" />
             <span>Connect & Supply Logistics</span>
           </div>
-          <h2 className="section-heading">Let’s Talk About Your Next Project.</h2>
+          <Heading className="section-heading">Let’s Talk About Your Next Project.</Heading>
           <p className="section-description">
             Have a material requirement or bulk order inquiry? Reach our dispatch team directly for instant procurement support.
           </p>

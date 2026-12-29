@@ -1,18 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar, Footer, FloatingContactActions } from "@/components/pvr/navigation";
 import { Contact } from "@/components/pvr/sections";
+import { buildPageHead, getBreadcrumbSchema, getOrganizationSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact Us | PVR Traders" },
-      {
-        name: "description",
-        content:
-          "Reach out to our logistics desk or dispatch team directly for instant procurement support and quotes.",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Contact Us | PVR Traders",
+      description:
+        "Reach out to our logistics desk or dispatch team directly for instant procurement support and quotes.",
+      path: "/contact",
+      ogImage: "/images/hero/hero-2.jpg",
+      structuredData: [
+        getOrganizationSchema(),
+        getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Contact Us", path: "/contact" },
+        ]),
+      ],
+    }),
   component: ContactPage,
 });
 
@@ -27,7 +33,7 @@ function ContactPage() {
       </a>
       <Navbar />
       <main id="main-content" style={{ minHeight: "70vh", paddingBottom: "30px" }}>
-        <Contact />
+        <Contact headingAs="h1" />
       </main>
       <Footer />
       <FloatingContactActions />

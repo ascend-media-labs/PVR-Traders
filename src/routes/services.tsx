@@ -1,18 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar, Footer, FloatingContactActions } from "@/components/pvr/navigation";
 import { Services } from "@/components/pvr/sections";
+import { buildPageHead, getBreadcrumbSchema, getServicesItemListSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Products & Materials | PVR Traders" },
-      {
-        name: "description",
-        content:
-          "Complete range of certified building materials backed by dependable batch quality and punctual logistics.",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Products & Materials | PVR Traders",
+      description:
+        "Complete range of certified building materials backed by dependable batch quality and punctual logistics.",
+      path: "/services",
+      ogImage: "/images/cement-supply.jpg",
+      structuredData: [
+        getServicesItemListSchema(),
+        getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Products & Materials", path: "/services" },
+        ]),
+      ],
+    }),
   component: ServicesPage,
 });
 

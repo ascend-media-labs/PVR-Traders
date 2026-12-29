@@ -70,29 +70,25 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+const GA_MEASUREMENT_ID = import.meta.env["VITE_GA_MEASUREMENT_ID"]?.trim();
+const GSC_VERIFICATION = import.meta.env["VITE_GSC_VERIFICATION"]?.trim();
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "PVR Traders | Quality Construction Materials" },
+      { title: "Page Not Found | PVR Traders" },
       {
         name: "description",
         content:
           "Your trusted partner for cement, iron, sand, crusher chips and cement bricks. Quality construction materials from PVR Traders.",
       },
+      { name: "robots", content: "noindex, nofollow" },
       { name: "author", content: "PVR Traders" },
-      { property: "og:title", content: "PVR Traders | Quality Construction Materials" },
-      {
-        property: "og:description",
-        content:
-          "Reliable materials. Stronger foundations. Discover construction supplies from PVR Traders.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      ...(GSC_VERIFICATION
+        ? [{ name: "google-site-verification", content: GSC_VERIFICATION }]
+        : []),
     ],
     links: [
       {
@@ -107,6 +103,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap",
       },
     ],
+    scripts: GA_MEASUREMENT_ID
+      ? [
+          {
+            src: `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`,
+            async: true,
+          },
+          {
+            children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(GA_MEASUREMENT_ID)});`,
+          },
+        ]
+      : [],
   }),
   shellComponent: RootShell,
   component: RootComponent,

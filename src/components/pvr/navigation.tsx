@@ -191,7 +191,7 @@ export function Footer() {
 
                 {/* Instagram */}
                 <a
-                  href="https://instagram.com"
+                  href="https://www.instagram.com/pvrcement/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="footer-social-link social-instagram"
@@ -205,7 +205,7 @@ export function Footer() {
 
                 {/* Facebook */}
                 <a
-                  href="https://facebook.com"
+                  href="https://www.facebook.com/pvrcement"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="footer-social-link social-facebook"

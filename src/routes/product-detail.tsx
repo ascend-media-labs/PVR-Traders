@@ -1,37 +1,72 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ProductDetailSection } from "@/components/pvr/product-detail-section";
 import { ArrowLeft } from "lucide-react";
 import { materials } from "@/lib/pvr-content";
 import { Navbar, Footer, FloatingContactActions } from "@/components/pvr/navigation";
+import { buildPageHead, getBreadcrumbSchema, getProductSchema } from "@/lib/seo";
+
+type ProductSearch = {
+  product?: string | undefined;
+};
+
+function parseProductIndex(raw: unknown): number | null {
+  if (raw === undefined || raw === null || raw === "") return 0;
+  const str = String(raw).trim();
+  if (!/^\d+$/.test(str)) return null;
+  const num = Number.parseInt(str, 10);
+  if (num < 0 || num >= materials.length) return null;
+  return num;
+}
 
 export const Route = createFileRoute("/product-detail")({
-  head: () => ({
-    meta: [
-      { title: "Product Specifications & Direct Procurement | PVR Traders" },
-      {
-        name: "description",
-        content:
-          "Configure building material specifications, select delivery modes, and order bulk construction supplies directly from PVR Traders.",
-      },
-    ],
+  validateSearch: (search: Record<string, unknown>): ProductSearch => ({
+    product: search["product"] !== undefined ? String(search["product"]) : undefined,
   }),
+  loaderDeps: ({ search }) => ({ product: search.product }),
+  loader: ({ deps }) => {
+    const index = parseProductIndex(deps.product);
+    if (index === null) {
+      throw notFound();
+    }
+    return { index };
+  },
+  head: ({ loaderData }) => {
+    const index = loaderData?.index ?? 0;
+    const product = materials[index] ?? materials[0]!;
+    const path = `/product-detail?product=${index}`;
+    return buildPageHead({
+      title: `${product.title} | Specifications & Procurement | PVR Traders`,
+      description: `${product.description} ${product.tag} (${product.spec}). Direct bulk procurement from PVR Traders.`,
+      path,
+      ogImage: product.image,
+      structuredData: [
+        getProductSchema(product, index),
+        getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Products & Materials", path: "/services" },
+          { name: product.title, path },
+        ]),
+      ],
+    });
+  },
   component: ProductDetailPage,
 });
 
 function ProductDetailPage() {
-  const [selectedIndex, setSelectedIndex] = useState<number>(0);
+  const { index: loaderIndex } = Route.useLoaderData();
+  const navigate = useNavigate({ from: Route.fullPath });
+  const [selectedIndex, setSelectedIndex] = useState<number>(loaderIndex);
 
   useEffect(() => {
-    // Read from search query (?product=X) or sessionStorage
+    setSelectedIndex(loaderIndex);
+  }, [loaderIndex]);
+
+  useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const productParam = params.get("product");
-    if (productParam !== null && !isNaN(Number(productParam))) {
-      const idx = Math.max(0, Math.min(materials.length - 1, parseInt(productParam, 10)));
-      setSelectedIndex(idx);
-    } else {
+    if (!params.has("product")) {
       const stored = sessionStorage.getItem("pvr_selected_product");
-      if (stored !== null && !isNaN(Number(stored))) {
+      if (stored !== null && /^\d+$/.test(stored)) {
         const idx = Math.max(0, Math.min(materials.length - 1, parseInt(stored, 10)));
         setSelectedIndex(idx);
       }
@@ -42,7 +77,7 @@ function ProductDetailPage() {
   const handleSelectProduct = (index: number) => {
     setSelectedIndex(index);
     sessionStorage.setItem("pvr_selected_product", String(index));
-    window.history.replaceState({}, "", `/product-detail?product=${index}`);
+    navigate({ search: { product: String(index) }, replace: true });
   };
 
   return (
@@ -59,10 +94,7 @@ function ProductDetailPage() {
         {/* Sleek Sub Navigation / Back Link */}
         <div className="product-detail-subnav">
           <div className="container-width product-detail-subnav-inner">
-            <Link
-              to="/services"
-              className="product-detail-back-pill"
-            >
+            <Link to="/services" className="product-detail-back-pill">
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to All Products</span>
             </Link>

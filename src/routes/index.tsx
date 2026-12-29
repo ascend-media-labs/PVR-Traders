@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar, Footer, FloatingContactActions } from "@/components/pvr/navigation";
+import { buildPageHead, getOrganizationSchema, getWebSiteSchema } from "@/lib/seo";
 import {
   Hero,
   MaterialsCarousel,
@@ -12,24 +13,18 @@ import {
   Contact,
 } from "@/components/pvr/sections";
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "PVR Traders | Premium Construction Materials" },
-      {
-        name: "description",
-        content:
-          "Build with confidence. PVR Traders supplies quality cement, iron and steel, sand, crusher chips, and cement bricks for residential, commercial and infrastructure projects.",
-      },
-      { property: "og:title", content: "PVR Traders | Premium Construction Materials" },
-      {
-        property: "og:description",
-        content:
-          "Building strong foundations for a better tomorrow. Discover quality materials and dependable construction supply from PVR Traders.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "PVR Traders | Premium Construction Materials",
+      description:
+        "Build with confidence. PVR Traders supplies quality cement, iron and steel, sand, crusher chips, and cement bricks for residential, commercial and infrastructure projects.",
+      path: "/",
+      ogTitle: "PVR Traders | Premium Construction Materials",
+      ogDescription:
+        "Building strong foundations for a better tomorrow. Discover quality materials and dependable construction supply from PVR Traders.",
+      ogImage: "/images/hero/hero-1.jpg",
+      structuredData: [getOrganizationSchema(), getWebSiteSchema()],
+    }),
   component: Index,
 });
 function Index() {
